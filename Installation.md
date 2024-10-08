@@ -1,5 +1,6 @@
 To install Vclust, you can either download the pre-compiled binaries, install from Bioconda, or compile the dependencies from source. The compilation process typically takes a few minutes.
 
+### Requirements
 Vclust requires Python 3.7 or higher.
 
 ## 1. Download precompiled binaries
