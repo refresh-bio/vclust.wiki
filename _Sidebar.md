@@ -1,7 +1,7 @@
 # Table of contents
 
 [Home](./Home)
-1. [Installation](./Installation)
+1. [Installation](https://github.com/refresh-bio/vclust/wiki/Installation)
 2. [Quick Start](./Quick-start)
 3. [Usage](./Usage)
    1. [Input-data](./Usage#1-input-data)
