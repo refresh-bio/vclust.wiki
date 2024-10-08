@@ -1,5 +1,7 @@
 To install Vclust, you can either download the pre-compiled binaries, install from Bioconda, or compile the dependencies from source. The compilation process typically takes a few minutes.
 
+Vclust requires Python 3.7 or higher.
+
 ## 1. Download precompiled binaries
 
 The quickest way to get started is by downloading prebuilt binaries from the [Releases tab](https://github.com/refresh-bio/vclust/releases). The binaries for Linux systems include the Leiden algorithm by default. Select your platform and download the tool.
