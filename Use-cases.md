@@ -1,0 +1,145 @@
+## 1. Classify viruses into species and genera following ICTV standards
+
+The following commands perform VIRIDIC-like analysis by calculating the total ANI (tANI) between complete virus genomes and classifying these viruses into species and genera based on 95% and 70% tANI, respectively.
+
+```bash
+# Create a pre-alignment filter for genome pairs with a minimum of 10 common k-mers
+# and a minimum sequence identity of 70% (relative to the shortest sequence).
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.7
+```
+
+```bash
+# Calculate ANI measures for genome pairs specified in the filter.
+./vclust.py align -i genomes -o ani.tsv --filter fltr.txt
+```
+
+```bash
+# Assign viruses into putative species (tANI ≥ 95%).
+./vclust.py cluster -i ani.tsv -o species.tsv --ids ani.ids.tsv --algorithm complete \
+--metric tani --tani 0.95
+
+# Assign viruses into putative genera (tANI ≥ 70%).
+./vclust.py cluster -i ani.tsv -o genus.tsv --ids ani.ids.tsv --algorithm complete \
+--metric tani --tani 0.70
+```
+
+## 2. Assign viral contigs into vOTUs following MIUViG standards
+
+The following commands assign contigs into viral operational taxonomic units (vOTUs) based on the MIUViG thresholds (ANI ≥ 95% and aligned fraction ≥ 85%).
+
+```bash
+# Create a pre-alignment filter.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.9
+```
+
+```bash
+# Calculate ANI measures for genome pairs specified in the filter.
+./vclust.py align -i genomes -o ani.tsv --filter fltr.txt
+```
+
+```bash
+# Cluster contigs into vOTUs using the MIUVIG thresholds and the Leiden algorithm.
+./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+--metric ani --ani 0.95 --qcov 0.85
+```
+
+## 3. Dereplicate viral contigs into representative genomes
+
+The following commands reduce the sequence dataset to representative genomes.
+
+```bash
+# Create a pre-alignment filter.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.90
+```
+
+```bash
+# Calculate ANI measures for genome pairs specified in the filter.
+./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.9
+```
+
+```bash
+# Cluster contigs using the CD-HIT algorithm and show representative genome.
+./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm cd-hit \
+--metric ani --ani 0.95 --qcov 0.85 --out-repr
+```
+
+## 4. Calculate pairwise similarities between all-versus-all genomes
+
+The following command calculates ANI measures between all genome pairs in the dataset. For small datasets, using `prefilter` is optional. However, note that without it, Vclust will perform all-versus-all pairwise sequence alignments.
+
+```bash
+./vclust.py align -i genomes.fna -o ani.tsv
+```
+
+## 5. Process large dataset of diverse virus genomes (IMG/VR)
+
+Vclust is optimized for efficient comparison of large viral genome and contig datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
+
+```bash
+# Create a pre-alignment filter by processing batches of 5 million genomes.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.90 \
+--batch-size 5000000
+```
+
+```bash
+# Calculate ANI values for genome pairs specified in the filter. To keep the output
+# file compact, use the `lite` format and only report genome pairs with ANI ≥ 95%
+# and query coverage ≥ 85%.
+./vclust.py align -i genomes -o ani.tsv --filter fltr.txt --outfmt lite \ 
+--out-ani 0.95 --out-qcov 0.85
+```
+
+```bash
+# Cluster contigs into vOTUs using the MIUVIG standards and the Leiden algorithm.
+./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+--metric ani --ani 0.95 --qcov 0.85
+```
+
+## 6. Process large dataset of highly redundant virus genomes
+
+When working with large datasets containing highly redundant sequences (e.g., hundreds of thousands of nearly identical genomes), prefiltering may still pass a large number of genome pairs for alignment, even when using high thresholds for `--min-kmers` and `--min-ident`. Since most sequences in these datasets are almost identical, this can lead to increased memory usage and longer runtimes for all three Vclust commands (`prefilter`, `align`, `cluster`). To address this, Vclust offers three additional options in the `prefilter` step to reduce RAM usage and improve performance (as detailed in: [6.1.1. Optimizing RAM usage and speed](#611-optimizing-ram-usage-and-speed)). The example below shows the use of all three options simultaneously:
+
+```bash
+# Create a pre-alignment filter by processing batches of 100,000 genomes,
+# analyzing only 10% of k-mers, and limiting each query genome to 1,000
+# target sequences with the highest sequence identity.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95 \
+--batch-size 100000 --kmers-fraction 0.1 --max-seqs 1000
+```
+
+```bash
+# Calculate ANI values for genome pairs specified in the filter. To keep the output
+# file compact, use the `lite` format and only report genome pairs with ANI ≥ 95%
+# and query coverage ≥ 95%.
+./vclust.py align -i genomes -o ani.tsv --filter fltr.txt --outfmt lite \ 
+--out-ani 0.95 --out-qcov 0.95
+```
+
+```bash
+# Cluster highly similar contigs using the Leiden algorithm.
+./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+--metric ani --ani 0.97 --qcov 0.95
+```
+
+## 7. Cluster plasmid genomes into pOTUs
+
+The following commands cluster plasmid genomes into plasmid taxonomic units (PTUs).
+
+```bash
+# Create a pre-alignment filter passing genome pairs with at least common 30 k-mers
+# and have minimum sequence identity of 30%.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.30
+```
+
+```bash
+# Calculate ANI values for genome pairs specified in the filter. Report genome pairs
+# that meet the IMG/PR thresholds (ANI ≥ 70% and query coverage ≥ 50%)
+./vclust.py align -i genomes -o ani.tsv --filter fltr.txt --out-ani 0.70 --out-qcov 0.50
+```
+
+```bash
+# Cluster the genomes using the Leiden algorithm. The cluster edges are weighted by
+# the gani metric (ANI x coverage), with a Leiden resolution parameter set to 0.9.
+./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+--metric gani --gani 0.35 --leiden-resolution 0.9
+```
