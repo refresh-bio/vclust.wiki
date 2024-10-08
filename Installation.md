@@ -1,12 +1,10 @@
-## Installation
-
 To install Vclust, you can either download the pre-compiled binaries, install from Bioconda, or compile the dependencies from source. The compilation process typically takes a few minutes.
 
-### 1. Download precompiled binaries
+## 1. Download precompiled binaries
 
 The quickest way to get started is by downloading prebuilt binaries from the [Releases tab](https://github.com/refresh-bio/vclust/releases). The binaries for Linux systems include the Leiden algorithm by default. Select your platform and download the tool.
 
-### 2. Installation via Bioconda
+## 2. Installation via Bioconda
 
 Vclust is also available on Bioconda.
 
@@ -14,15 +12,15 @@ Vclust is also available on Bioconda.
 TODO
 ```
 
-### 3. Compile from source
+## 3. Compile from source
 
-#### 3.1. Requirements
+### 3.1. Requirements
 
 1. `make`
 2. `g++` version 11 or higher
 3. `cmake` version 3.12 or higher
 
-#### 3.2. Default Installation
+### 3.2. Default Installation
 
 The default installation of Vclust includes all functionalities except for the Leiden clustering algorithm.
 
@@ -32,7 +30,7 @@ cd vclust
 make -j
 ```
 
-#### 3.3. Installation with Leiden algorithm support
+### 3.3. Installation with Leiden algorithm support
 
 Vclust provides igraph's implementation of the Leiden algorithm. However, because igraph requires several external dependencies (CMake 3.18, Flex, Bison), it is not integrated with Vclust by default. To install these dependencies under Debian/Ubuntu Linux, use the following command:
 
