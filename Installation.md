@@ -45,3 +45,11 @@ git clone --recurse-submodules https://github.com/refresh-bio/vclust
 cd vclust
 make -j LEIDEN=true
 ```
+
+## 4. Tests 
+
+To ensure that Vclust works as expected, you can run tests using [pytest](https://docs.pytest.org/).
+
+```bash
+pytest test.py
+```
