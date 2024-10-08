@@ -16,3 +16,4 @@
    5. [Process large dataset of diverse virus genomes (IMG/VR)](./Use-cases#5-process-large-dataset-of-diverse-virus-genomes-imgvr)
    6. [Process large dataset of highly redundant virus genomes](./Use-cases#6-process-large-dataset-of-highly-redundant-virus-genomes)
    7. [Cluster plasmid genomes into pOTUs](./Use-cases#7-cluster-plasmid-genomes-into-potus)
+5. [Frequently asked questions](./Frequently-asked-questions)
