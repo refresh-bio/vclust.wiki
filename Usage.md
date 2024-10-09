@@ -5,7 +5,7 @@ Vclust provides three commands: `prefilter`, `align`, and `cluster`. Calls to th
 ```
 ## 1. Input data
 
-Vclust accepts a single FASTA file containing viral genomic sequences ([example](https://github.com/refresh-bio/vclust/example/multifasta.fna)) or a directory of FASTA files (one genome per file) ([example](https://github.com/refresh-bio/vclust/example/fna/)). The input file(s) can be gzipped.
+Vclust accepts a single FASTA file containing viral genomic sequences ([example](https://github.com/refresh-bio/vclust/tree/main/example/multifasta.fna)) or a directory of FASTA files (one genome per file) ([example](https://github.com/refresh-bio/vclust/tree/main/example/fna)). The input file(s) can be gzipped.
 
 ## 2. Prefilter
 
