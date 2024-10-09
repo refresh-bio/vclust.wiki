@@ -1,4 +1,4 @@
-## 1. Classify viruses into species and genera following ICTV standards
+## 6.1. Classify viruses into species and genera following ICTV standards
 
 The following commands perform VIRIDIC-like analysis by calculating the total ANI (tANI) between complete virus genomes and classifying these viruses into species and genera based on 95% and 70% tANI, respectively.
 
@@ -23,7 +23,7 @@ The following commands perform VIRIDIC-like analysis by calculating the total AN
 --metric tani --tani 0.70
 ```
 
-## 2. Assign viral contigs into vOTUs following MIUViG standards
+## 6.2. Assign viral contigs into vOTUs following MIUViG standards
 
 The following commands assign contigs into viral operational taxonomic units (vOTUs) based on the MIUViG thresholds (ANI ≥ 95% and aligned fraction ≥ 85%).
 
@@ -43,7 +43,7 @@ The following commands assign contigs into viral operational taxonomic units (vO
 --metric ani --ani 0.95 --qcov 0.85
 ```
 
-## 3. Dereplicate viral contigs into representative genomes
+## 6.3. Dereplicate viral contigs into representative genomes
 
 The following commands reduce the sequence dataset to representative genomes.
 
@@ -63,7 +63,7 @@ The following commands reduce the sequence dataset to representative genomes.
 --metric ani --ani 0.95 --qcov 0.85 --out-repr
 ```
 
-## 4. Calculate pairwise similarities between all-versus-all genomes
+## 6.4. Calculate pairwise similarities between all-versus-all genomes
 
 The following command calculates ANI measures between all genome pairs in the dataset. For small datasets, using `prefilter` is optional. However, note that without it, Vclust will perform all-versus-all pairwise sequence alignments.
 
@@ -71,9 +71,9 @@ The following command calculates ANI measures between all genome pairs in the da
 ./vclust.py align -i genomes.fna -o ani.tsv
 ```
 
-## 5. Process large dataset of diverse virus genomes (IMG/VR)
+## 6.5. Process large dataset of diverse virus genomes (IMG/VR)
 
-Vclust is optimized for efficient comparison of large viral genome and contig datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
+Vclust is optimized for efficiently comparing large datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
 
 ```bash
 # Create a pre-alignment filter by processing batches of 5 million genomes.
@@ -95,9 +95,9 @@ Vclust is optimized for efficient comparison of large viral genome and contig da
 --metric ani --ani 0.95 --qcov 0.85
 ```
 
-## 6. Process large dataset of highly redundant virus genomes
+## 6.6. Process large dataset of highly redundant virus genomes
 
-When working with large datasets containing highly redundant sequences (e.g., hundreds of thousands of nearly identical genomes), prefiltering may still pass a large number of genome pairs for alignment, even when using high thresholds for `--min-kmers` and `--min-ident`. Since most sequences in these datasets are almost identical, this can lead to increased memory usage and longer runtimes for all three Vclust commands (`prefilter`, `align`, `cluster`). To address this, Vclust offers three additional options in the `prefilter` step to reduce RAM usage and improve performance (as detailed in: [6.1.1. Optimizing RAM usage and speed](#611-optimizing-ram-usage-and-speed)). The example below shows the use of all three options simultaneously:
+When working with large datasets containing highly redundant sequences (e.g., hundreds of thousands of nearly identical genomes), prefiltering may still pass a large number of genome pairs for alignment, even when using high thresholds for `--min-kmers` and `--min-ident`. Since most sequences in these datasets are almost identical, this can lead to increased memory usage and longer runtimes for all three Vclust commands (`prefilter`, `align`, `cluster`). To address this, Vclust offers three additional options in the `prefilter` step to reduce RAM usage and improve performance (as detailed in: [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage)). The example below shows the use of all three options simultaneously:
 
 ```bash
 # Create a pre-alignment filter by processing batches of 100,000 genomes,
@@ -121,7 +121,7 @@ When working with large datasets containing highly redundant sequences (e.g., hu
 --metric ani --ani 0.97 --qcov 0.95
 ```
 
-## 7. Cluster plasmid genomes into pOTUs
+## 6.7. Cluster plasmid genomes into pOTUs
 
 The following commands cluster plasmid genomes into plasmid taxonomic units (PTUs).
 
