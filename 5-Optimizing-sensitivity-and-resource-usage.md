@@ -28,10 +28,20 @@ The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in 
 
 #### 5.1.3. Maximum number of sequences per query
 
-By default, the `prefilter` command returns all genome pairs that meet the user-defined thresholds for the minimum number of common *k*-mers (`--min-kmers`) and sequence identity (`--min-ident`). However, for highly redundant datasets (e.g., hundreds of thousands of nearly identical genome sequences), the `prefilter` step may still pass a large number of genome pairs, increasing both memory usage and runtime. The `--max-seqs` option limits the number of target sequences reported for each query genome, reducing the overall number of genome pairs passed to alignment. For each query, `--max-seqs` returns up to *n* sequences that have passed the `--min-kmers` and `--min-ident` filters, and have the highest sequence identity to query sequence. For example, in a dataset containing 1 million nearly identical genomes, the total number of possible genome pairs is almost 500 billion. Setting `--max-seqs 1000` reduces this to 1 billion genome pairs, significantly decreasing memory usage and runtime.
+By default, the `prefilter` command returns all genome pairs that meet the user-defined thresholds for the minimum number of common *k*-mers (`--min-kmers`) and sequence identity (`--min-ident`). However, for highly redundant datasets (e.g., hundreds of thousands of nearly identical genome sequences), `prefilter` may still pass a large number of genome pairs, increasing memory usage, runtime, and disk space. 
+
+The `--max-seqs` option limits the number of target sequences reported for each query genome, reducing the overall number of genome pairs passing the prefilter step. For each query, `--max-seqs` returns up to *n* sequences that have passed the `--min-kmers` and `--min-ident` filters, and have the highest sequence identity to query sequence. For example, in a dataset containing 1 million nearly identical genomes, the total number of possible genome pairs is nearly 500 billion, but setting --max-seqs 1000 reduces this to 1 billion pairs, significantly decreasing memory usage, runtime, and disk space.
 
 ```bash
 # Limit the number of target sequences to 1000 per query genome.
 ./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 100000 --kmers-fraction 0.2 \
 --max-seqs 1000
 ```
+
+In summary:
+
+| Option             | RAM memory | Runtime         | Disk space      | Sensitivity        |
+| :----------------  | :--------: | :----:          | :---------:     | :---------:        |
+| `--batch-size`     | decrease   | slight increase | slight increase | no effect          |
+| `--kmers-fraction` | decrease   | decrease        | no effect       | no or minor effect |
+| `--max-seqs`       | decrease   | decrease        | decrease        | decrease           |
