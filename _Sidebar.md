@@ -10,7 +10,7 @@
    3. [Align](./4-Usage#43-align)
    4. [Cluster](./4-Usage#44-cluster)
 5. [Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage)
-   1. [Prefilter](./51-Optimizing-sensitivity-and-resource-usage#Prefilter)
+   1. [Prefilter](./5-Optimizing-sensitivity-and-resource-usage#51-Prefilter)
 6. [Use cases](https://github.com/refresh-bio/vclust/wiki/6-Use-cases)
    1. [Classify viruses into species and genera following ICTV standards](./6-Use-cases#61-classify-viruses-into-species-and-genera-following-ictv-standards)
    2. [Assign viral contigs into vOTUs following MIUViG standards](./6-Use-cases#62-assign-viral-contigs-into-votus-following-miuvig-standards)
