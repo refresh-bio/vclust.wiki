@@ -8,6 +8,8 @@ The `prefilter` command generally demands more computational resources (i.e., me
 
 Vclust can reduce memory usage by processing genome datasets in smaller, equally sized batches. Although this may slightly increase runtime, it significantly reduces memory requirements without impacting sensitivity. For example, processing 15.5 million IMG/VR contigs in batches of 2 million sequences reduced memory usage from 1 TB to 256 GB, with only a 30-minute increase in runtime.
 
+The `--batch-size` option specifies the number of sequences to process in each batch.
+
 ```bash
 # Process genomes in batches of 2 million sequences.
 ./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 2000000
