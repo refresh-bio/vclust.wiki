@@ -17,7 +17,7 @@ The `--batch-size` option specifies the number of sequences to process in each b
 
 #### 5.1.2. Fraction of *k*-mers
 
-By default, the `prefilter` command analyzes all *k*-mers for each genome, but you can limit the analysis to a fraction of *k*-mers to reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the k-mers from 15.5 million IMG/VR contigs recalled nearly all genome pairs with ANI ≥ 95% and AF ≥ 85% (~196 million pairs), with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect the precision of ANI values in the subsequent `align` command, as alignments are conducted on full sequences.
+By default, the `prefilter` command analyzes all *k*-mers for each genome, but you can limit the analysis to a fraction of *k*-mers to reduce memory usage and runtime with minimal impact on sensitivity. For example, analyzing 20% of the k-mers from 15.5 million IMG/VR contigs recalled nearly all genome pairs with ANI ≥ 95% and AF ≥ 85% (~196 million pairs), with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect the precision of ANI values in the subsequent `align` command, as alignments are conducted on full sequences.
 
 The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in comparisons:
 
