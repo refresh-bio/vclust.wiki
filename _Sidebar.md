@@ -1,6 +1,6 @@
 # Table of contents
 
-[Home](https://github.com/refresh-bio/vclust/wiki/Home)
+[Vclust User Guide](https://github.com/refresh-bio/vclust/wiki/Vclust-User-Guide)
 1. [Features](https://github.com/refresh-bio/vclust/wiki/Features)
 2. [Installation](https://github.com/refresh-bio/vclust/wiki/Installation)
 3. [Quick Start](https://github.com/refresh-bio/vclust/wiki/Quick-start)
