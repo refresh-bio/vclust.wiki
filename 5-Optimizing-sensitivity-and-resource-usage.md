@@ -43,5 +43,5 @@ In summary:
 | Option             | RAM memory | Runtime         | Disk space      | Sensitivity        |
 | :----------------  | :--------: | :----:          | :---------:     | :---------:        |
 | `--batch-size`     | decrease   | slight increase | slight increase | no effect          |
-| `--kmers-fraction` | decrease   | decrease        | no effect       | no or minor effect |
+| `--kmers-fraction` | decrease   | decrease        | decrease        | no or minor effect |
 | `--max-seqs`       | decrease   | decrease        | decrease        | decrease           |
