@@ -1,4 +1,3 @@
-
 #### :gem: Accurate ANI calculations
 
 Vclust uses a Lempel-Ziv-based pairwise sequence aligner ([LZ-ANI](https://github.com/refresh-bio/LZ-ANI)) for ANI calculation. LZ-ANI achieves high sensitivity in detecting matched and mismatched nucleotides, ensuring accurate ANI determination. Its efficiency comes from a simplified indel handling model, making LZ-ANI  magnitudes faster than alignment-based tools (e.g., BLASTn, MegaBLAST) while maintaining comparable accuracy to the most sensitive BLASTn searches.
@@ -8,10 +7,10 @@ Vclust uses a Lempel-Ziv-based pairwise sequence aligner ([LZ-ANI](https://githu
 Vclust offers multiple similarity measures between two genome sequences:
 - **ANI**: The number of identical nucleotides across local alignments divided by the total length of the alignments.
 - **Global ANI (gANI)**: The number of identical nucleotides across local alignments divided by the length of the query/reference genome.
-- **Total ANI (tANI)**: The number of identical nucleotides between query-reference and reference-query genomes divided by the sum length of both genomes. tANI is equivalent to the VIRIDIC's intergenomic similarity.
+- **Total ANI (tANI)**: The number of identical nucleotides between query-reference and reference-query genomes divided by the sum length of both genomes. tANI is equivalent to the [VIRIDIC's intergenomic similarity](https://doi.org/10.3390/v12111268).
 - **Coverage (alignment fraction)**: The proportion of the query/reference sequence aligned with the reference/query sequence.
-- **Number of local alignments**: The count of individual alignments found between the sequences.
-- **Ratio between genome lengths**: Ratio by dividing the length of the shorter sequence by the length of the longer sequence.
+- **Number of local alignments**: The number of local alignments between the two genome sequences.
+- **Ratio between genome lengths**: The length of the shorter genome divided by the longer one.
 
 #### :star2: Multiple clustering algorithms 
 
