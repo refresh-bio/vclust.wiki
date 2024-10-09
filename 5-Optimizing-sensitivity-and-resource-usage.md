@@ -15,7 +15,7 @@ Vclust can reduce memory usage by processing genome datasets in smaller, equally
 
 #### 2.1.2. Analyze only a fraction of *k*-mers
 
-By default, the prefilter command analyzes all *k*-mers for each genome, but you can limit the analysis to a fraction of the *k*-mers to significantly reduce memory usage and runtime. Limiting the k-mers fraction has a minor impact on sensitivity, as results from a subset of k-mers are generally comparable to those from the full set. For example, analyzing 20% of the *k*-mers from 15.5 million IMG/VR contigs recalled nearly all of the 191 million genome pairs, with fewer than 100 missed pairs and false positives. Notably, this option does not affect the alignment-based ANI calculation since alignments are performed on full genome sequences.
+By default, the prefilter command analyzes all *k*-mers for each genome, but you can limit this to a fraction to significantly reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the *k*-mers in a large dataset recalled nearly all genome pairs, with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect alignment-based ANI calculations, as alignments are performed on full genome sequences.
 
 The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in comparisons:
 
