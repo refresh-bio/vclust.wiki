@@ -6,7 +6,7 @@ The `prefilter` command generally demands more computational resources (i.e., me
 
 #### 5.1.1. Batch size
 
-Vclust can reduce memory usage by processing genome datasets in smaller, equally sized batches. Although this may slightly increase runtime, it significantly reduces memory requirements without impacting sensitivity. For example, processing 15.5 million IMG/VR contigs in batches of 2 million sequences reduced memory usage from 1 TB to 256 GB, with only a 30-minute increase in runtime.
+By default, the `prefilter` command processes all genomes at once, but it can also operate in smaller, equally-sized sequence batches. This option significantly reduces memory requirements without affecting sensitivity, although it may slightly increase runtime. For example, processing 15.5 million IMG/VR contigs in batches of 2 million sequences reduced memory usage from 1 TB to 256 GB, with only a 30-minute increase in runtime.
 
 The `--batch-size` option specifies the number of sequences to process in each batch.
 
@@ -17,7 +17,7 @@ The `--batch-size` option specifies the number of sequences to process in each b
 
 #### 5.1.2. Fraction of *k*-mers
 
-By default, the prefilter command analyzes all *k*-mers for each genome, but you can limit the analysis to a fraction of *k*-mers to reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the k-mers from 15.5 million IMG/VR contigs recalled nearly all genome pairs with ANI ≥ 95% and AF ≥ 85% (~196 million pairs), with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect the precision of ANI values in the subsequent `align` command, as alignments are conducted on full sequences.
+By default, the `prefilter` command analyzes all *k*-mers for each genome, but you can limit the analysis to a fraction of *k*-mers to reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the k-mers from 15.5 million IMG/VR contigs recalled nearly all genome pairs with ANI ≥ 95% and AF ≥ 85% (~196 million pairs), with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect the precision of ANI values in the subsequent `align` command, as alignments are conducted on full sequences.
 
 The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in comparisons:
 
@@ -28,7 +28,7 @@ The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in 
 
 #### 5.1.3. Maximum number of sequences per query
 
-By default, the prefilter command returns all genome pairs that meet the user-defined thresholds for the minimum number of common *k*-mers (`--min-kmers`) and sequence identity (`--min-ident`). However, for highly redundant datasets (e.g., hundreds of thousands of nearly identical genome sequences), the `prefilter` step may still pass a large number of genome pairs, increasing both memory usage and runtime. The `--max-seqs` option limits the number of target sequences reported for each query genome, reducing the overall number of genome pairs passed to alignment. For each query, `--max-seqs` returns up to *n* sequences that have passed the `--min-kmers` and `--min-ident` filters, and have the highest sequence identity to query sequence. For example, in a dataset containing 1 million nearly identical genomes, the total number of possible genome pairs is almost 500 billion. Setting `--max-seqs 1000` reduces this to 1 billion genome pairs, significantly decreasing memory usage and runtime.
+By default, the `prefilter` command returns all genome pairs that meet the user-defined thresholds for the minimum number of common *k*-mers (`--min-kmers`) and sequence identity (`--min-ident`). However, for highly redundant datasets (e.g., hundreds of thousands of nearly identical genome sequences), the `prefilter` step may still pass a large number of genome pairs, increasing both memory usage and runtime. The `--max-seqs` option limits the number of target sequences reported for each query genome, reducing the overall number of genome pairs passed to alignment. For each query, `--max-seqs` returns up to *n* sequences that have passed the `--min-kmers` and `--min-ident` filters, and have the highest sequence identity to query sequence. For example, in a dataset containing 1 million nearly identical genomes, the total number of possible genome pairs is almost 500 billion. Setting `--max-seqs 1000` reduces this to 1 billion genome pairs, significantly decreasing memory usage and runtime.
 
 ```bash
 # Limit the number of target sequences to 1000 per query genome.
