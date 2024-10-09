@@ -17,4 +17,4 @@
    5. [Process large dataset of diverse virus genomes (IMG/VR)](https://github.com/refresh-bio/vclust/wiki/Use-cases#5-process-large-dataset-of-diverse-virus-genomes-imgvr)
    6. [Process large dataset of highly redundant virus genomes](https://github.com/refresh-bio/vclust/wiki/Use-cases#6-process-large-dataset-of-highly-redundant-virus-genomes)
    7. [Cluster plasmid genomes into pOTUs](https://github.com/refresh-bio/vclust/wiki/Use-cases#7-cluster-plasmid-genomes-into-potus)
-6. [Frequently asked questions](https://github.com/refresh-bio/vclust/wiki/Frequently-asked-questions)
+6. [FAQ: Frequently Asked Questions](https://github.com/refresh-bio/vclust/wiki/FAQ:-Frequently-Asked-Questions)
