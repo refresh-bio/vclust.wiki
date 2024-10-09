@@ -5,7 +5,7 @@
 2. [Installation](./2-Installation)
 3. [Quick Start](./3-Quick-start)
 4. [Usage](./4-Usage)
-   1. [Input-data](./4-Usage#1-input-data)
+   1. [Input data](./4-Usage#1-input-data)
    2. [Prefilter](./4-Usage#2-prefilter)
    3. [Align](./4-Usage#3-align)
    4. [Cluster](./4-Usage#4-cluster)
