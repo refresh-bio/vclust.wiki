@@ -3,11 +3,11 @@ Vclust provides three commands: `prefilter`, `align`, and `cluster`. Calls to th
 ```
 ./vclust.py command -i <input> -o <output> [options]
 ```
-## 1. Input data
+## 4.1. Input data
 
 Vclust accepts a single FASTA file containing viral genomic sequences ([example](https://github.com/refresh-bio/vclust/tree/main/example/multifasta.fna)) or a directory of FASTA files (one genome per file) ([example](https://github.com/refresh-bio/vclust/tree/main/example/fna)). The input file(s) can be gzipped.
 
-## 2. Prefilter
+## 4.2. Prefilter
 
 The `prefilter` command creates a pre-alignment filter that reduces the number of genome pairs to be aligned by filtering out dissimilar sequences before the alignment step. This process siginificantly lowers the computational demands by keeping only genome pairs with sufficient *k*-mer-based sequence similarity.
 
@@ -34,7 +34,7 @@ The sequence identity computed during prefiltering is **higher** than the ANI va
 ```
 
 
-## 3. Align
+## 4.3. Align
 
 The `align` command performs pairwise sequence alignments of viral genomes and provides similarity measures like ANI and coverage (alignment fraction). It uses the [LZ-ANI](https://github.com/refresh-bio/LZ-ANI) aligner, which, like BLAST-based methods, finds multiple local alignments (similar to HSPs in BLAST) between two genomic sequences to estimate ANI and other sequence similarity measures for that genome pair.
 
@@ -56,7 +56,7 @@ Without `--filter` Vclust aligns all possible genome pairs.
 ./vclust.py align -i genomes.fna -o ani.tsv
 ```
 
-### 3.1. ANI output
+### 4.3.1. ANI output
 
 The `align` command creates two TSV files: one with ANI values for genome pairs and another with genome identifiers sorted by decreasing sequence length. Both TSV files can be used as input for Vclust's clustering. 
 
@@ -108,7 +108,7 @@ To manage the output TSV file size, Vclust offers three formats: `standard`, `li
 | nt_match | - | - | +  | Number of matching nucleotides across alignments |
 | nt_mismatch | - | - | +  | Number of mismatching nucleotides across alignments |
 
-### 3.2. ANI output filtering
+### 4.3.2. ANI output filtering
 
 The `align` command enables filtering output by setting minimum thresholds for similarity measures. This ensures only genome pairs meeting the thresholds are reported, significantly reducing the output TSV file size.
 
@@ -117,7 +117,7 @@ The `align` command enables filtering output by setting minimum thresholds for s
 ./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.95 --out-qcov 0.85
 ```
 
-### 3.3. Alignment output
+### 4.3.3. Alignment output
 
 Vclust can output alignment details in a separate TSV file. This output format is similar to the BLASTn tabular output and includes information on each local alignment between two genomes, such as the coordinates in both the query and reference sequences, strand orientation, the number of matched and mismatched nucleotides, and the percentage of sequence identity.
 
@@ -158,7 +158,7 @@ NC_025457.alt2 NC_025457.ref  88.0240  501   18330 18830 11549 12049 441   60
 | nt_mismatch | Number of mismatching nucleotides |
 
 
-## 4. Cluster
+## 4.4. Cluster
 
 The `cluster` command takes as input two TSV files (outputs of `vclust align`) and clusters viral genomes using a user-selected clustering algorithm and similarity measures. Internally, Vclust uses [Clusty](https://github.com/refresh-bio/clusty), enabling large-scale clustering of millions of genome sequences by leveraging sparse distance matrices.
 
@@ -172,7 +172,7 @@ Vclust supports six clustering algorithms (`--algorithm`):
 6. `leiden`: the Leiden algorithm
 
 
-### 4.1. Clustering with similarity measures and thresholds
+### 4.4.1. Clustering with similarity measures and thresholds
 
 Vclust performs threshold-based clustering by assigning a genome sequence to a cluster if its similarity (e.g., ANI) to the cluster meets or exceeds a user-defined threshold. The specific similarity criterion depends on the clustering algorithm and may refer to the nearest genome, the furthest genome, or the centroid within the cluster.
 
@@ -193,7 +193,7 @@ Additionally, Vclust may use extra threshold values for various combinations of 
 --metric ani --ani 0.95 --qcov 0.85 --rcov 0.85
 ```
 
-### 4.2. Clustering with the Leiden algorithm
+### 4.4.2. Clustering with the Leiden algorithm
 
 Vclust leverages the [Leiden algorithm](https://doi.org/10.1038/s41598-019-41695-z) via the [igraph](https://igraph.org) implementation integrated into [Clusty](https://github.com/refresh-bio/clusty). As with other Vclust algorithms, you can select from three similarity measures: tANI, gANI, or ANI. These measures define the edge weights used by the Leiden algorithm.
 
@@ -227,7 +227,7 @@ The clustering can be further refined using two additional parameters. The `--le
 ```
 
 
-### 4.3. Cluster output
+### 4.4.3. Cluster output
 
 The cluster command generates a TSV file with genome identifiers followed by 0-based cluster identifiers. The file includes all input genomes, both clustered and singletons, listed in the same order as the IDs file (sorted by decreasing sequence length). The first genome in each cluster is the representative. For example, cluster `0` has `NC_005091.alt2` as its representative and includes `NC_005091.alt1` and `NC_005091.ref`.
 
