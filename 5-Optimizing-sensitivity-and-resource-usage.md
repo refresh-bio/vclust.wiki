@@ -6,7 +6,7 @@ The `prefilter` command generally demands more computational resources (i.e., me
 
 #### 5.1.1. Batch size
 
-Vclust can reduce memory usage by processing genome datasets in smaller, equally sized batches. Although this may slightly increase runtime, it significantly reduces memory requirements without impacting sensitivity. For instance, processing 15.5 million IMG/VR contigs in batches of 2 million sequences requires 246 GB of RAM, compared to 1 TB of RAM when processed in a single batch, with only a 30-minute increase in runtime.
+Vclust can reduce memory usage by processing genome datasets in smaller, equally sized batches. Although this may slightly increase runtime, it significantly reduces memory requirements without impacting sensitivity. For example, processing 15.5 million IMG/VR contigs in batches of 2 million sequences reduced memory usage from 1 TB to 256 GB, with only a 30-minute increase in runtime.
 
 ```bash
 # Process genomes in batches of 2 million sequences.
@@ -15,12 +15,12 @@ Vclust can reduce memory usage by processing genome datasets in smaller, equally
 
 #### 5.1.2. Fraction of *k*-mers
 
-By default, the prefilter command analyzes all *k*-mers for each genome, but you can limit this to a fraction to significantly reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the *k*-mers in a large dataset recalled nearly all genome pairs, with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect alignment-based ANI calculations, as alignments are performed on full genome sequences.
+By default, the prefilter command analyzes all *k*-mers for each genome, but you can limit this to a fraction to significantly reduce memory usage and runtime. Reducing the *k*-mers fraction has minimal impact on sensitivity, as results from a subset of *k*-mers are generally comparable to the full set. For example, analyzing 20% of the k-mers from 15.5 million IMG/VR contigs recalled nearly all genome pairs with ANI ≥ 95% and AF ≥ 85% (~196 million pairs), with fewer than 100 missed pairs and false positives, while reducing memory and runtime by nearly five-fold. This option does not affect alignment-based ANI calculations, as alignments are performed on full genome sequences.
 
 The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in comparisons:
 
 ```bash
-# Process genomes in batches and analyze 10% of k-mers in each genome sequence.
+# Process genomes in batches and analyze 20% of k-mers in each genome sequence.
 ./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 2000000 --kmers-fraction 0.2
 ```
 
@@ -30,5 +30,6 @@ By default, the prefilter command returns all genome pairs that meet the user-de
 
 ```bash
 # Limit the number of target sequences to 1000 per query genome.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 100000 --max-seqs 1000 --kmers-fraction 0.2
+./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 100000 --kmers-fraction 0.2 \
+--max-seqs 1000
 ```
