@@ -33,7 +33,7 @@ By default, the `prefilter` command returns all genome pairs that meet the user-
 The `--max-seqs` option limits the number of target sequences reported for each query genome, reducing the overall number of genome pairs passing the prefilter step. For each query, `--max-seqs` returns up to *n* sequences that have passed the `--min-kmers` and `--min-ident` filters, and have the highest sequence identity to query sequence. For example, in a dataset containing 1 million nearly identical genomes, the total number of possible genome pairs is nearly 500 billion, but setting `--max-seqs 1000` reduces this to 1 billion pairs, significantly decreasing memory usage, runtime, and disk space.
 
 ```bash
-# Limit the number of target sequences to 1000 per query genome.
+# Limit the number of target sequences to top 1000 per query genome.
 ./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 100000 --kmers-fraction 0.2 \
 --max-seqs 1000
 ```
