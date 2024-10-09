@@ -33,6 +33,13 @@ The sequence identity computed during prefiltering is **higher** than the ANI va
 ./vclust.py prefilter -i genomes.fna -o fltr.txt --k 21 --min-kmers 30 --min-ident 0.90 
 ```
 
+To optimize memory usage and reduce run time, large genomic datasets can be processed in smaller batches (`--batch_size`) and a fraction of *k*-mers (`--kmers_fraction`), as detailed in [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage).
+
+```
+# Process genomes in batches of 2 million sequences each, and analyze 
+# 20% of k-mers in each genome sequence.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --batch-size 2000000 --kmers-fraction 0.2
+```
 
 ## 4.3. Align
 
