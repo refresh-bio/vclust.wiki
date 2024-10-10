@@ -76,9 +76,10 @@ The following command calculates ANI measures between all genome pairs in the da
 Vclust is optimized for efficiently comparing large datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
 
 ```bash
-# Create a pre-alignment filter by processing batches of 5 million genomes.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.90 \
---batch-size 5000000
+# Create a pre-alignment filter by processing batches of 5 million genomes and
+# analyzing 20% of k-mers in each genome sequence
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.90 \
+--batch-size 5000000 --kmers-fraction 0.2
 ```
 
 ```bash
@@ -103,7 +104,7 @@ When working with large datasets containing highly redundant sequences (e.g., hu
 # Create a pre-alignment filter by processing batches of 100,000 genomes,
 # analyzing only 10% of k-mers, and limiting each query genome to 1,000
 # target sequences with the highest sequence identity.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95 \
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.95 \
 --batch-size 100000 --kmers-fraction 0.1 --max-seqs 1000
 ```
 
