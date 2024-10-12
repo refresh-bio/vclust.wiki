@@ -29,8 +29,8 @@ By default, the `prefilter` command selects genome pairs with at least 30 common
 The sequence identity computed during prefiltering is **higher** than the ANI value from the alignment step. Thus, you can safely set the `--min-ident` value close to the final ANI threshold without losing relevant genome pairs. For example, if you're targeting an ANI threshold of 95% or higher, set `--min-ident` to around 0.95:
 
 ```bash
-# Filter genome pairs with at least 30 common 21-mers and 90% identity
-./vclust.py prefilter -i genomes.fna -o fltr.txt --k 21 --min-kmers 30 --min-ident 0.90 
+# Filter genome pairs with at least 30 common 25-mers and 95% identity
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95 
 ```
 
 To optimize memory usage and reduce run time, large genomic datasets can be processed in smaller batches (`--batch_size`) and a fraction of *k*-mers (`--kmers_fraction`), as detailed in [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage).
