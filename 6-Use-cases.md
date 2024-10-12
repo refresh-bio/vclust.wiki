@@ -29,7 +29,7 @@ The following commands assign contigs into viral operational taxonomic units (vO
 
 ```bash
 # Create a pre-alignment filter.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 4 --min-ident 0.95
 ```
 
 ```bash
@@ -49,7 +49,7 @@ The following commands reduce the sequence dataset to representative genomes.
 
 ```bash
 # Create a pre-alignment filter.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 4 --min-ident 0.95
 ```
 
 ```bash
