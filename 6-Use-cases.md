@@ -29,7 +29,7 @@ The following commands assign contigs into viral operational taxonomic units (vO
 
 ```bash
 # Create a pre-alignment filter.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.9
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95
 ```
 
 ```bash
@@ -49,12 +49,12 @@ The following commands reduce the sequence dataset to representative genomes.
 
 ```bash
 # Create a pre-alignment filter.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.90
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95
 ```
 
 ```bash
 # Calculate ANI measures for genome pairs specified in the filter.
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.9
+./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.95 --out-qcov 0.85
 ```
 
 ```bash
@@ -76,10 +76,10 @@ The following command calculates ANI measures between all genome pairs in the da
 Vclust is optimized for efficiently comparing large datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
 
 ```bash
-# Create a pre-alignment filter by processing batches of 5 million genomes and
+# Create a pre-alignment filter by processing batches of 2 million genomes and
 # analyzing 20% of k-mers in each genome sequence
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.90 \
---batch-size 5000000 --kmers-fraction 0.2
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 4 --min-ident 0.95 \
+--batch-size 2000000 --kmers-fraction 0.2
 ```
 
 ```bash
@@ -104,8 +104,8 @@ When working with large datasets containing highly redundant sequences (e.g., hu
 # Create a pre-alignment filter by processing batches of 100,000 genomes,
 # analyzing only 10% of k-mers, and limiting each query genome to 1,000
 # target sequences with the highest sequence identity.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.95 \
---batch-size 100000 --kmers-fraction 0.1 --max-seqs 1000
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 4 --min-ident 0.95 \
+--batch-size 100000 --kmers-fraction 0.2 --max-seqs 1000
 ```
 
 ```bash
@@ -127,9 +127,9 @@ When working with large datasets containing highly redundant sequences (e.g., hu
 The following commands cluster plasmid genomes into plasmid taxonomic units (PTUs).
 
 ```bash
-# Create a pre-alignment filter passing genome pairs with at least common 30 k-mers
-# and have minimum sequence identity of 30%.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.30
+# Create a pre-alignment filter passing genome pairs with at least common 20 k-mers
+# and have minimum sequence identity of 50%.
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 20 --min-ident 0.5
 ```
 
 ```bash
