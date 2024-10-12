@@ -1,7 +1,7 @@
 
 **Q: Does Vclust handle circularly permuted bacteriophage genomes?**
 
-**A:** Yes, Vclust handles circularly permuted bacteriophage genomes by being robust to sequence rearrangements (e.g., translocations and circular permutations). It calculates ANI and alignment fraction (coverage) across all local alignments between two genomes, even when homologous segments are reordered. In tests with circularly permuted genomes, Vclust showed minimal inaccuracies in ANI and coverage, with a mean absolute error of 0.04% compared to non-permuted genomes. These small discrepancies are due to short alignment breaks at the breakpoint positions in circular genomes.
+**A:** Yes, Vclust handles circularly permuted bacteriophage genomes by being robust to sequence rearrangements (e.g., translocations and circular permutations). It calculates ANI and alignment fraction (coverage) across all local alignments between two genomes, even when homologous segments are reordered. Vclust showed minimal inaccuracies in ANI and coverage in tests with circularly permuted genomes, with a mean absolute error of 0.04% compared to non-permuted genomes. These small discrepancies are due to short alignment discontinuities at the breakpoint positions in circular genomes.
 
 
 **Q: How does Vclust's sensitivity compare to BLASTn and MegaBLAST?**
