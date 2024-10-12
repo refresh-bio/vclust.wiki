@@ -9,7 +9,7 @@
 **A:** Vclust is designed to match the sensitivity of BLASTn, which is considered highly reliable for estimating ANI. Like BLASTn, Vclust uses an anchor length of 11 nucleotides to align sequences with high precision. MegaBLAST, in comparison, uses a larger word size of 28 nucleotides, making it less sensitive.
 
 
-**Q: Can I increase the minimum sequence identity (default: 0.7) in prefilter if I'm aiming for a higher ANI threshold (0.95)?**
+**Q: Can I increase the minimum sequence identity (default: 0.7) in prefilter if aim for a higher ANI threshold (0.95)?**
 
 **A:** Yes, you can safely increase the default minimum sequence identity (`--min-ident`) in the prefilter step to target a higher ANI threshold. We designed the sequence identity calculation in the `prefilter` command to be higher than the ANI derived from the subsequent `align` step. Specifically, while the sequence identity is calculated similarly to ANI in Mash, Vclust's calculation is based on the shorter sequence. As a result, the default `--min-ident` of `0.7` can be raised to values closer to the final alignment-based ANI threshold.
 
