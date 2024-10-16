@@ -9,11 +9,13 @@ The quickest way to get started is by downloading prebuilt binaries from the [Re
 
 ## 2. Installation via Bioconda
 
-Vclust is also available on Bioconda.
+Vclust is available on Bioconda ([https://anaconda.org/bioconda/vclust](https://anaconda.org/bioconda/vclust)) and can be installed with the following command:
 
 ```bash
-TODO
+conda install -c bioconda vclust
 ```
+For detailed instructions how to set up Bioconda, please refer to the [Bioconda manual](https://bioconda.github.io/). 
+
 
 ## 3. Compile from source
 
