@@ -34,8 +34,8 @@ The `--max-seqs` option limits the number of target sequences reported for each 
 
 ```bash
 # Limit the number of target sequences to top 1000 per query genome.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 100000 --kmers-fraction 0.2 \
---max-seqs 1000
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 100000 \
+--kmers-fraction 0.2 --max-seqs 1000
 ```
 
 In summary:
