@@ -13,15 +13,15 @@ The `prefilter` command creates a pre-alignment filter that reduces the number o
 
 Two main options control the prefiltering process:
 
-* `--min-kmers`: Minimum number of common k-mers required between two sequences (default: 30).
+* `--min-kmers`: Minimum number of common k-mers required between two sequences (default: 20).
 * `--min-ident`: Minimum sequence identity, calculated over the shorter sequence [0-1] (default: 0.7).
 
 Vclust computes these similarities using the entire set of *k*-mers with [Kmer-db 2](https://github.com/refresh-bio/kmer-db), overcoming the sampling limitations of sketching methods like FastANI and Mash. It also uses sparse distance matrices to efficiently process large datasets.
 
-By default, the `prefilter` command selects genome pairs with at least 30 common 25-mers and 70% identity over the shorter sequence:
+By default, the `prefilter` command selects genome pairs with at least 20 common 25-mers and 70% identity over the shorter sequence:
 
 ```bash
-# Create pre-alignment filter with 30 common 25-mers
+# Create pre-alignment filter with 20 common 25-mers
 # and 70% identity over the shorter sequence.
 ./vclust.py prefilter -i genomes.fna -o fltr.txt 
 ```
@@ -29,8 +29,8 @@ By default, the `prefilter` command selects genome pairs with at least 30 common
 The sequence identity computed during prefiltering is **higher** than the ANI value from the alignment step. Thus, you can safely set the `--min-ident` value close to the final ANI threshold without losing relevant genome pairs. For example, if you're targeting an ANI threshold of 95% or higher, set `--min-ident` to around 0.95:
 
 ```bash
-# Filter genome pairs with at least 30 common 25-mers and 95% identity
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 30 --min-ident 0.95 
+# Filter genome pairs with at least 20 common 25-mers and 95% identity
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 20 --min-ident 0.95 
 ```
 
 To optimize memory usage and reduce run time, large genomic datasets can be processed in smaller batches (`--batch_size`) and a fraction of *k*-mers (`--kmers_fraction`), as detailed in [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage).
