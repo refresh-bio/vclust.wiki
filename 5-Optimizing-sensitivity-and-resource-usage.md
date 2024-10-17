@@ -23,7 +23,8 @@ The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in 
 
 ```bash
 # Process genomes in batches and analyze 20% of k-mers in each genome sequence.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000 --kmers-fraction 0.2
+./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000 \
+--kmers-fraction 0.2
 ```
 
 #### 5.1.3. Maximum number of sequences per query
