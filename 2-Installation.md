@@ -14,7 +14,7 @@ pip install vclust
 
 ## 2.2. Installation via Bioconda
 
-Install Vclust via Bioconda ([https://anaconda.org/bioconda/vclust](https://anaconda.org/bioconda/vclust)):
+Install Vclust via [Bioconda](https://anaconda.org/bioconda/vclust):
 
 ```bash
 conda install -c bioconda vclust
