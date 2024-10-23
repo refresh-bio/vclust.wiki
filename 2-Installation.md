@@ -62,6 +62,12 @@ make -j LEIDEN=true
 
 ### 2.4.4. Tests 
 
+To confirm that Vclust and all associated binaries were built correctly, you can run:
+
+```bash
+./vclust.py info
+```
+
 To ensure that Vclust works as expected, you can run tests using [pytest](https://docs.pytest.org/).
 
 ```bash
