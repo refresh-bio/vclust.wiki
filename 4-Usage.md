@@ -1,7 +1,7 @@
 Vclust provides three commands: `prefilter`, `align`, and `cluster`. Calls to these commands follow the structure:
 
 ```
-./vclust.py command -i <input> -o <output> [options]
+vclust command -i <input> -o <output> [options]
 ```
 ## 4.1. Input data
 
@@ -23,14 +23,14 @@ By default, the `prefilter` command selects genome pairs with at least 20 common
 ```bash
 # Create pre-alignment filter with 20 common 25-mers
 # and 70% identity over the shorter sequence.
-./vclust.py prefilter -i genomes.fna -o fltr.txt 
+vclust prefilter -i genomes.fna -o fltr.txt 
 ```
 
 The sequence identity computed during prefiltering is **higher** than the ANI value from the alignment step. Thus, you can safely set the `--min-ident` value close to the final ANI threshold without losing relevant genome pairs. For example, if you're targeting an ANI threshold of 95% or higher, set `--min-ident` to around 0.95:
 
 ```bash
 # Filter genome pairs with at least 20 common 25-mers and 95% identity
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-kmers 20 --min-ident 0.95 
+vclust prefilter -i genomes.fna -o fltr.txt --min-kmers 20 --min-ident 0.95 
 ```
 
 To optimize memory usage and reduce run time, large genomic datasets can be processed in smaller batches (`--batch_size`) and a fraction of *k*-mers (`--kmers_fraction`), as detailed in [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage).
@@ -47,20 +47,20 @@ The `align` command performs pairwise sequence alignments of viral genomes and p
 
 ```bash
 # Align genome pairs filtered by the prefiltering command.
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt
 ```
 
 The `align` command allows for further filtering based on filter's minimum threshold.
 
 ```bash
 # Align only the genome pairs with sequence identity greater than or equal to 80%.
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --filter-threshold 0.8
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --filter-threshold 0.8
 ```
 
 Without `--filter` Vclust aligns all possible genome pairs.
 
 ```bash
-./vclust.py align -i genomes.fna -o ani.tsv
+vclust align -i genomes.fna -o ani.tsv
 ```
 
 ### 4.3.1. ANI output
@@ -70,7 +70,7 @@ The `align` command creates two TSV files: one with ANI values for genome pairs 
 The following command will create two TSV files: [ani.tsv](./example/output/ani.tsv) and [ani.ids.tsv](./example/output/ani.ids.tsv):
 
 ```bash
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt
 ```
 
 Sample output:
@@ -94,7 +94,7 @@ qidx  ridx  query reference   tani  gani  ani   qcov  rcov  num_alns len_ratio
 To manage the output TSV file size, Vclust offers three formats: `standard`, `lite`, `complete`.
 
 ```bash
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --outfmt lite
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --outfmt lite
 ```
 
 | Column | Standard | Lite | Complete | Description |
@@ -121,7 +121,7 @@ The `align` command enables filtering output by setting minimum thresholds for s
 
 ```bash
 # Output only genome pairs with ANI ≥ 0.95 and query coverage ≥ 0.85.
-./vclust.py align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.95 --out-qcov 0.85
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.95 --out-qcov 0.85
 ```
 
 ### 4.3.3. Alignment output
@@ -129,7 +129,7 @@ The `align` command enables filtering output by setting minimum thresholds for s
 Vclust can output alignment details in a separate TSV file. This output format is similar to the BLASTn tabular output and includes information on each local alignment between two genomes, such as the coordinates in both the query and reference sequences, strand orientation, the number of matched and mismatched nucleotides, and the percentage of sequence identity.
 
 ```bash
-./vclust.py align -i genomes.fna -o ani.tsv --aln ani.aln.tsv
+vclust align -i genomes.fna -o ani.tsv --aln ani.aln.tsv
 ```
 
 Sample output:
@@ -187,7 +187,7 @@ Users can choose from three similarity measures for clustering using the `--metr
 
 ```bash
 # Cluster genomes based on tANI and connect genomes if their ANI ≥ 95%.
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm single \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm single \
 --metric ani --ani 0.95
 ```
 
@@ -196,7 +196,7 @@ Additionally, Vclust may use extra threshold values for various combinations of 
 ```bash
 # Cluster genomes based on ANI similarity measure, but connect them only
 # if ANI ≥ 95% and query coverage ≥ 85% and reference coverage ≥ 85%.
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm single \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm single \
 --metric ani --ani 0.95 --qcov 0.85 --rcov 0.85
 ```
 
@@ -207,28 +207,28 @@ Vclust leverages the [Leiden algorithm](https://doi.org/10.1038/s41598-019-41695
 ```bash
 # Cluster genomes based on ANI similarity measure, but connect them only
 # if ANI ≥ 95% and query coverage ≥ 85%.
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric ani --ani 0.95 --qcov 0.85
 ```
 
 If you wish to include coverage information in the edge weight, following the [IMG/PR's approach](https://github.com/apcamargo/pyleiden) (where edge weight = ANI x max(qcov, rcov)), use the `gani` measure for clustering.
 
 ```bash
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric gani --gani 0.5 --ani 0.95 --qcov 0.85
 ```
 
 The granularity of clustering can be adjusted with the `--leiden-resolution` parameter [range: 0-1, default: `0.7`]. Higher resolutions produce more, smaller clusters, while lower resolutions result in fewer, larger clusters.
 
 ```bash
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric ani --ani 0.95 --qcov 0.85 --leiden-resolution 1
 ```
 
 The clustering can be further refined using two additional parameters. The `--leiden-beta` parameter (default: `0.01`) controls the randomness in the Leiden algorithm, allowing for fine-tuning of the clustering process. The `--leiden-iterations` parameter (default: `2`) specifies the number of iterations for the Leiden algorithm, where increasing the number may lead to improved clustering quality.
 
 ```bash
-./vclust.py cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
+vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric ani --ani 0.95 --qcov 0.85 --leiden-resolution 0.8 --leiden-beta 0.02 \
 --leiden-iterations 3
 ```
