@@ -12,7 +12,7 @@ The `--batch-size` option specifies the number of sequences to process in each b
 
 ```bash
 # Process genomes in batches of 2 million sequences.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000
+vclust prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000
 ```
 
 #### 5.1.2. Fraction of *k*-mers
@@ -23,7 +23,7 @@ The `--kmers-fraction` option controls the proportion [0-1] of *k*-mers used in 
 
 ```bash
 # Process genomes in batches and analyze 20% of k-mers in each genome sequence.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000 \
+vclust prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 2000000 \
 --kmers-fraction 0.2
 ```
 
@@ -35,7 +35,7 @@ The `--max-seqs` option limits the number of target sequences reported for each 
 
 ```bash
 # Limit the number of target sequences to top 1000 per query genome.
-./vclust.py prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 100000 \
+vclust prefilter -i genomes.fna -o fltr.txt --min-ident 0.95 --batch-size 100000 \
 --kmers-fraction 0.2 --max-seqs 1000
 ```
 
