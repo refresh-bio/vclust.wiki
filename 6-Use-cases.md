@@ -10,7 +10,7 @@ vclust prefilter -i genomes.fna -o fltr.txt --min-ident 0.7
 
 ```bash
 # Calculate ANI measures for genome pairs specified in the filter.
-vclust align -i genomes -o ani.tsv --filter fltr.txt
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt
 ```
 
 ```bash
@@ -86,7 +86,7 @@ vclust prefilter -i genomes.fna -o fltr.txt --min-kmers 4 --min-ident 0.95 \
 # Calculate ANI values for genome pairs specified in the filter. To keep the output
 # file compact, use the `lite` format and only report genome pairs with ANI ≥ 95%
 # and query coverage ≥ 85%.
-vclust align -i genomes -o ani.tsv --filter fltr.txt --outfmt lite \ 
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --outfmt lite \ 
 --out-ani 0.95 --out-qcov 0.85
 ```
 
@@ -112,7 +112,7 @@ vclust prefilter -i genomes.fna -o fltr.txt --min-kmers 10 --min-ident 0.95 \
 # Calculate ANI values for genome pairs specified in the filter. To keep the output
 # file compact, use the `lite` format and only report genome pairs with ANI ≥ 95%
 # and query coverage ≥ 95%.
-vclust align -i genomes -o ani.tsv --filter fltr.txt --outfmt lite \ 
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --outfmt lite \ 
 --out-ani 0.95 --out-qcov 0.95
 ```
 
@@ -135,7 +135,7 @@ vclust prefilter -i genomes.fna -o fltr.txt --min-kmers 20 --min-ident 0.5
 ```bash
 # Calculate ANI values for genome pairs specified in the filter. Report genome pairs
 # that meet the IMG/PR thresholds (ANI ≥ 70% and query coverage ≥ 50%)
-vclust align -i genomes -o ani.tsv --filter fltr.txt --out-ani 0.70 --out-qcov 0.50
+vclust align -i genomes.fna -o ani.tsv --filter fltr.txt --out-ani 0.70 --out-qcov 0.50
 ```
 
 ```bash
