@@ -1,4 +1,4 @@
-Vclust provides three commands: `prefilter`, `align`, and `cluster`. Calls to these commands follow the structure:
+Vclust provides four commands: `prefilter`, `align`, `cluster`, and `deduplicate`. Calls to these commands follow the structure:
 
 ```
 vclust command -i <input> -o <output> [options]
@@ -270,4 +270,73 @@ NC_010807.alt2	NC_010807.alt2
 NC_010807.alt3	NC_010807.alt2
 NC_010807.alt1	NC_010807.alt2
 NC_010807.ref	NC_010807.alt2
+```
+
+## 4.5. Deduplicate
+
+The `deduplicate` command removes duplicate (identical) sequences within a single FASTA file or across multiple FASTA files, creating a single non-redundant FASTA file. Identical sequences are identified using SHA-256 hashes, considering reverse complements. If two identical sequences are found in different orientations, they are treated as duplicates. The first sequence encountered (based on the input file order) is retained as the representative sequence.
+
+```bash
+# Remove duplicate sequences within and across refseq.fna and genbank.fna,
+# prioritizing RefSeq sequences over GenBank if duplicates exist.
+vclust deduplicate -i refseq.fna genbank.fna -o nr.fna
+```
+
+The command supports gzipped input and output files. Gzipped input files are automatically recognized, and the `--gzip-output` option enables gzipped output:
+
+```bash
+vclust deduplicate -i refseq.fna.gz genbank.fna.gz --gzip-output -o nr.fna.gz 
+```
+
+### 4.5.1. Deduplicate output
+
+The `deduplicate` command generates two output files:
+
+1. A FASTA file containing non-redundant sequences (e.g., `nr.fna`).
+2. A text file listing duplicate sequences (e.g., `nr.fna.duplicates.txt`).
+
+In the duplicate file, each line lists sequence identifiers of identical sequences. The first identifier represents the retained sequence, while other identifiers start with either + or -, indicating the orientation of duplicate sequences relative to the retained sequence:
+
+```
+NC_025457.1 +KJ473423.1
+NC_010807.1 +EU547803.1
+NC_005091.2 +AY357582.2
+NC_002486.1 +AB044554.1
+```
+Here, `NC_025457.1` is the retained sequence, while its duplicate, `KJ473423.1`, is on the same strand and excluded from the FASTA output.
+
+#### Adding prefixes to sequence identifiers
+
+To prevent identifier collisions between input files, you can add file-based prefixes using the `--add-prefixes` option:
+
+```bash
+vclust deduplicate -i refseq.fna genbank.fna other.fna -o nr.fna --add-prefixes
+```
+
+Example output:
+
+```
+other|Mushuvirus +other|Mushuvirus_copy
+refseq|NC_025457.1 +genbank|KJ473423.1
+refseq|NC_010807.1 +genbank|EU547803.1 +other|NC_010807.1_duplicate
+refseq|NC_005091.2 -genbank|AY357582.2 +other|AY357582.2_duplicate
+genbank|MN428048.1 -other|MN428048.1_revcomp
+refseq|NC_002486.1 +genbank|AB044554.1
+```
+
+Alternatively, you can provide custom prefixes:
+
+```bash
+vclust deduplicate -i refseq.fna genbank.fna other.fna -o nr.fna --add-prefixes r_ g_ o_
+```
+
+Example output:
+
+```
+o_Mushuvirus +o_Mushuvirus_copy
+r_NC_025457.1 +g_KJ473423.1
+r_NC_010807.1 +g_EU547803.1 +o_NC_010807.1_duplicate
+r_NC_005091.2 +g_AY357582.2 +o_AY357582.2_duplicate
+g_MN428048.1 -o_MN428048.1_revcomp
+r_NC_002486.1 +g_AB044554.1
 ```
