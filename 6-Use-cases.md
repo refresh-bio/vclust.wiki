@@ -71,7 +71,17 @@ The following command calculates ANI measures between all genome pairs in the da
 vclust align -i genomes.fna -o ani.tsv
 ```
 
-## 6.5. Process large dataset of diverse virus genomes (IMG/VR)
+## 6.5. Deduplicate (remove identical sequences) across multiple datasets
+
+This command combines three FASTA files (RefSeq, GenBank, IMG/VR) into a single non-redundant FASTA file. If identical sequences are found, RefSeq is prioritized over GenBank, and GenBank over IMG/VR, based on the input file order.
+
+```bash
+# Combine RefSeq, GenBank, and IMG/VR datasets into a non-redundant FASTA file,
+# prioritizing RefSeq over GenBank and GenBank over IMG/VR for duplicates.
+vclust deduplicate -i refseq.fna.gz genbank.fna-gz imgvr.fna.gz -o nr.fna.gz --gzip-output
+```
+
+## 6.6. Process large dataset of diverse virus genomes (IMG/VR)
 
 Vclust is optimized for efficiently comparing large datasets, especially those containing diverse viruses across a broad range of sequence identities. Below is an example of processing over 15 million metagenomic contigs from the [IMG/VR](https://genome.jgi.doe.gov/portal/IMG_VR/IMG_VR.home.html) database.
 
@@ -96,7 +106,7 @@ vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric ani --ani 0.95 --qcov 0.85
 ```
 
-## 6.6. Process large dataset of highly redundant virus genomes
+## 6.7. Process large dataset of highly redundant virus genomes
 
 When working with large datasets containing highly redundant sequences (e.g., hundreds of thousands of nearly identical genomes), prefiltering may still pass a large number of genome pairs for alignment, even when using high thresholds for `--min-kmers` and `--min-ident`. Since most sequences in these datasets are almost identical, this can lead to increased memory usage and longer runtimes for all three Vclust commands (`prefilter`, `align`, `cluster`). To address this, Vclust offers three additional options in the `prefilter` step to reduce RAM usage and improve performance (as detailed in: [5. Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage)). The example below shows the use of all three options simultaneously:
 
@@ -122,7 +132,7 @@ vclust cluster -i ani.tsv -o clusters.tsv --ids ani.ids.tsv --algorithm leiden \
 --metric ani --ani 0.97 --qcov 0.95
 ```
 
-## 6.7. Cluster plasmid genomes into pOTUs
+## 6.8. Cluster plasmid genomes into pOTUs
 
 The following commands cluster plasmid genomes into plasmid taxonomic units (PTUs).
 
