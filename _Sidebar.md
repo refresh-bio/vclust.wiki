@@ -9,6 +9,7 @@
    2. [Prefilter](./4-Usage#42-prefilter)
    3. [Align](./4-Usage#43-align)
    4. [Cluster](./4-Usage#44-cluster)
+   5. [Deduplicate](./4-Usage#45-deduplicate)
 5. [Optimizing sensitivity and resource usage](./5-Optimizing-sensitivity-and-resource-usage)
    1. [Prefilter](./5-Optimizing-sensitivity-and-resource-usage#51-Prefilter)
 6. [Use cases](https://github.com/refresh-bio/vclust/wiki/6-Use-cases)
