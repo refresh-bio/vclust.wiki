@@ -4,7 +4,7 @@ Vclust is an alignment-based tool for fast and accurate calculation of Average N
 
 ### Citation
 
-Zielezinski A, Gudyś A, Barylski J, Siminski K, Rozwalak P, Dutilh BE, Deorowicz S. *Ultrafast and accurate sequence alignment and clustering of viral genomes*. bioRxiv [[doi:10.1101/2024.06.27.601020](https://www.biorxiv.org/content/10.1101/2024.06.27.601020)].
+Zielezinski A, Gudyś A, Barylski J, Siminski K, Rozwalak P, Dutilh BE, Deorowicz S. *Ultrafast and accurate sequence alignment and clustering of viral genomes*. Nature Methods. 2025 [[doi:10.1038/s41592-025-02701-7](https://www.nature.com/articles/s41592-025-02701-7)].
 
 ### License
 
